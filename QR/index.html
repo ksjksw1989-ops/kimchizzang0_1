@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QR 코드 생성기</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <h1>QR 코드 생성기</h1>
+      <p class="subtitle">이름, 링크(URL)를 입력하고 원하면 로고를 넣어 나만의 QR 코드를 만들어보세요.</p>
+    </header>
+
+    <main class="card">
+      <div class="field">
+        <label for="textInput">이름 / URL / 텍스트</label>
+        <input type="text" id="textInput" placeholder="예: https://example.com 또는 홍길동" />
+      </div>
+
+      <div class="field">
+        <label for="logoInput">로고 이미지 (선택)</label>
+        <div class="file-row">
+          <input type="file" id="logoInput" accept="image/*" />
+          <button type="button" id="clearLogoBtn" class="ghost-btn">로고 제거</button>
+        </div>
+      </div>
+
+      <div class="field-row">
+        <div class="field small">
+          <label for="fgColor">QR 색상</label>
+          <input type="color" id="fgColor" value="#000000" />
+        </div>
+        <div class="field small">
+          <label for="bgColor">배경 색상</label>
+          <input type="color" id="bgColor" value="#ffffff" />
+        </div>
+        <div class="field small">
+          <label for="sizeSelect">크기</label>
+          <select id="sizeSelect">
+            <option value="256">작게 (256px)</option>
+            <option value="512" selected>보통 (512px)</option>
+            <option value="1024">크게 (1024px)</option>
+          </select>
+        </div>
+      </div>
+
+      <button id="generateBtn" class="primary-btn">QR 코드 생성</button>
+
+      <div class="result" id="resultArea" hidden>
+        <canvas id="qrCanvas"></canvas>
+        <button id="downloadBtn" class="primary-btn download">PNG로 다운로드</button>
+      </div>
+
+      <p class="error" id="errorMsg" hidden></p>
+    </main>
+
+    <footer>
+      <p>입력한 내용은 브라우저 안에서만 처리되며 서버로 전송되지 않습니다.</p>
+    </footer>
+  </div>
+
+  <script src="qrcode.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
